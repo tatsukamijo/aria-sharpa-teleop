@@ -2,6 +2,7 @@
 name = "aria-sharpa-teleop"
 version = "0.1.0"
 description = "Teleoperate a Sharpa Wave hand with Project Aria Gen 2 hand tracking"
+license = "Apache-2.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "projectaria-client-sdk>=2.5.1,<2.6",

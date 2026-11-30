@@ -64,3 +64,7 @@ Add `--help` to any task for options.
 - Joint torques are estimated from motor current by default. Thumb CMC and finger MCP joints (marked `*` in the torque plot) can use integrated torque sensors after force sensor calibration in Sharpa Pilot.
 - Hands without fingertip tactile sensors are supported: tactile initialization is skipped unless `SharpaHand(tactile=True)`.
 - `src/aria_sharpa_teleop/assets/sharpa_wave` contains the Sharpa Wave URDFs (Apache-2.0, see the license there) with visual and collision meshes removed.
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE). The bundled Sharpa Wave URDFs are Apache-2.0 by Sharpa Group (see `src/aria_sharpa_teleop/assets/sharpa_wave`).

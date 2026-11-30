@@ -1,4 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
+<!-- Modified from the Sharpa Wave URDF (https://github.com/sharpa-robotics/sharpa-urdf-usd-xml): visual and collision meshes removed. -->
 <robot name="left_sharpa_wave">
   <mujoco>
     <compiler meshdir="meshes" balanceinertia="true" discardvisual="false" />
