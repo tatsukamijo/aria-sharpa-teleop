@@ -1,0 +1,60 @@
+[project]
+name = "aria-sharpa-teleop"
+version = "0.1.0"
+description = "Teleoperate a Sharpa Wave hand with Project Aria Gen 2 hand tracking"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "projectaria-client-sdk>=2.5.1,<2.6",
+    "dex-retargeting>=0.5.0,<0.6",
+    "rerun-sdk>=0.33,<0.34",
+]
+
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = [{ name = "linux-64-glibc234", platform = "linux-64", glibc = "2.34" }]
+
+[tool.pixi.dependencies]
+python = "3.12.*"
+numpy = ">=2.0"
+matplotlib = ">=3.8"
+tk = ">=8.6"
+typer = ">=0.12"
+pinocchio = ">=4.1.0,<5"
+pillow = "<12"
+pytorch-cpu = ">=2.0"
+
+[tool.pixi.pypi-dependencies]
+aria_sharpa_teleop = { path = ".", editable = true }
+
+[tool.pixi.activation.env]
+PYTHONPATH = "/opt/sharpa-wave-sdk/python"
+LD_LIBRARY_PATH = "/opt/sharpa-wave-sdk/lib:$LD_LIBRARY_PATH"
+
+[tool.pixi.tasks]
+torque-monitor = "python -m aria_sharpa_teleop.torque_monitor"
+demo-wave = "python -m aria_sharpa_teleop.demo_wave"
+teleop = "python -m aria_sharpa_teleop.teleop"
+aria-check = "python -m aria_sharpa_teleop.aria_check"
+hand-viewer = "python -m aria_sharpa_teleop.hand_viewer"
+aria-doctor = "aria_doctor"
+aria-pair = "aria_gen2 auth pair"
+
+[tool.pixi.feature.test.dependencies]
+pytest = ">=8"
+scipy = ">=1.11"
+
+[tool.pixi.feature.test.tasks]
+test = "pytest tests"
+
+[tool.pixi.environments]
+default = { solve-group = "default" }
+test = { features = ["test"], solve-group = "default" }
+
+[tool.pyright]
+venvPath = ".pixi/envs"
+venv = "default"
+extraPaths = ["/opt/sharpa-wave-sdk/python"]
